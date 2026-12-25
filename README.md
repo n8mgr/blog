@@ -3,14 +3,15 @@
 ## Run
 
 ```sh
-cargo run
+npm install
+npm run dev
 ```
 
-Open <http://localhost:3000>.
+Open <http://localhost:4321>.
 
 ## Add a post
 
-Create `site/posts/YYYY-MM-DD-slug.md`:
+Create `src/content/posts/YYYY-MM-DD-slug.md`:
 
 ```markdown
 ---
@@ -21,9 +22,11 @@ Create `site/posts/YYYY-MM-DD-slug.md`:
 }
 ---
 
-# Post title
-
 Write Markdown here.
 ```
 
-The filename date is used as the publication date at midnight UTC. Rebuild after changing content.
+The filename date is used as the publication date at midnight UTC.
+
+## Deploy
+
+CI deploys `master` to Cloudflare Workers and uploads a preview for each pull request from this repository at `pr-<number>-blog.<subdomain>.workers.dev`. It needs the `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_BLOG_API_TOKEN` repository secrets.

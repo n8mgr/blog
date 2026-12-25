@@ -1,0 +1,26 @@
+@media (max-width: 48rem) {
+  .shell {
+    width: min(calc(100% - 1.5rem), var(--shell));
+  }
+
+  .post-row {
+    grid-template-columns: 1fr;
+    gap: .5rem;
+  }
+
+  .benchmark-row {
+    grid-template-columns: minmax(0, 1fr) 5.25rem;
+  }
+
+  .benchmark-row > span:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .benchmark-row + .benchmark-row {
+    margin-top: .5rem;
+  }
+
+  .benchmark-scale {
+    margin-left: 0;
+  }
+}

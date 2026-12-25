@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import { formatDate, getPosts, isoDate } from '../posts';
+
+const posts = await getPosts();
+---
+<Base>
+    <section class="hero prose">
+        <h1>Software and systems.</h1>
+        <p>My personal thoughts on code, infrastructure, self-hosting, etc.</p>
+    </section>
+
+    <section id="posts" class="section">
+        <h2>Posts</h2>
+        <label class="search-box" for="search">
+            <span>Search posts</span>
+            <input type="search" id="search" placeholder="Try “Rust”" autocomplete="off">
+        </label>
+        <p id="search-status" class="search-status" aria-live="polite"></p>
+
+        <div class="post-list">
+            {posts.map((post) => (
+            <article class="post-row" data-search={[post.data.title, post.data.description, ...post.data.tags].join(' ').toLowerCase()}>
+                <time datetime={isoDate(post.date)}>{formatDate(post.date)}</time>
+                <div>
+                    <h3><a class="post-row-link" href={`/posts/${post.id}`}>{post.data.title}</a></h3>
+                    {post.data.description && <p>{post.data.description}</p>}
+                </div>
+            </article>
+            ))}
+        </div>
+        <noscript><p>Search needs JavaScript; every post is still listed above.</p></noscript>
+    </section>
+    <script is:inline>
+        const input = document.querySelector('#search');
+        const status = document.querySelector('#search-status');
+        const rows = document.querySelectorAll('.post-row');
+        input.addEventListener('input', () => {
+            const query = input.value.trim().toLowerCase();
+            let matches = 0;
+            for (const row of rows) {
+                row.hidden = !row.dataset.search.includes(query);
+                if (!row.hidden) matches += 1;
+            }
+            status.textContent = query ? `${matches} ${matches === 1 ? 'post' : 'posts'} found` : '';
+        });
+    </script>
+</Base>
