@@ -29,4 +29,4 @@ The filename date is used as the publication date at midnight UTC.
 
 ## Deploy
 
-CI deploys `master` to Cloudflare Workers and uploads a preview for each pull request from this repository at `pr-<number>-blog.<subdomain>.workers.dev`. It needs the `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_BLOG_API_TOKEN` repository secrets.
+CI deploys `master` to Cloudflare Workers and uploads a preview for each pull request from this repository at `pr-<number>-blog.<subdomain>.workers.dev`. It needs the `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` repository secrets.
