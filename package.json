@@ -4,7 +4,10 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build"
+    "build": "astro build",
+    "lint": "biome lint --error-on-warnings",
+    "check": "astro sync && tsc --runExternalCode",
+    "test": "astro build && playwright test"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.20",
@@ -12,6 +15,11 @@
     "astro": "^7.5.3"
   },
   "devDependencies": {
+    "@astrojs/ts-content-mapper": "^0.2.1",
+    "@axe-core/playwright": "^4.14.1",
+    "@biomejs/biome": "^2.6.12",
+    "@playwright/test": "^1.66.1",
+    "typescript": "^7.1.2",
     "wrangler": "^4.177.0"
   }
 }

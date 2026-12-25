@@ -1,5 +1,6 @@
 import { getCollection } from 'astro:content';
 
+export const siteTitle = '~/n8m.us';
 export const siteDescription = 'Rust, systems, infrastructure, and benchmarks.';
 
 function postDate(id: string) {

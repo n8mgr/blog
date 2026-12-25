@@ -1,13 +1,12 @@
 import rss from '@astrojs/rss';
-import type { APIContext } from 'astro';
-import { getPosts, siteDescription } from '../posts';
+import { getPosts, siteDescription, siteTitle } from '../posts';
 
-export async function GET(context: APIContext) {
+export async function GET() {
   const posts = await getPosts();
-  const site = context.site!;
+  const site = import.meta.env.SITE;
   const lastBuildDate = posts[0] ? `<lastBuildDate>${posts[0].date.toUTCString()}</lastBuildDate>` : '';
   return rss({
-    title: '~/n8m.us',
+    title: siteTitle,
     description: siteDescription,
     site,
     trailingSlash: false,

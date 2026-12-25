@@ -114,8 +114,8 @@
   padding: 1.25rem;
   border: 1px solid var(--line);
   border-radius: .25rem;
+  /* biome-ignore lint/complexity/noImportantStyles: Shiki sets the background inline */
   background: var(--code) !important;
-  color: var(--text);
   font-family: inherit;
   font-size: .84rem;
   line-height: 1.65;

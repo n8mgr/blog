@@ -27,6 +27,17 @@ Write Markdown here.
 
 The filename date is used as the publication date at midnight UTC.
 
+## Test
+
+```sh
+npx playwright install chromium
+npm run lint
+npm run check
+npm test
+```
+
+`npm test` builds the site, serves it with `wrangler dev`, and runs the browser and accessibility tests in `tests/`.
+
 ## Deploy
 
-CI deploys `master` to Cloudflare Workers and uploads a preview for each pull request from this repository at `pr-<number>-blog.<subdomain>.workers.dev`. It needs the `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` repository secrets.
+Cloudflare's GitHub integration builds and deploys `master`, and comments a preview link on each pull request.
