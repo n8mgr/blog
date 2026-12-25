@@ -31,18 +31,18 @@ const posts = await getPosts();
         </div>
         <noscript><p>Search needs JavaScript; every post is still listed above.</p></noscript>
     </section>
-    <script is:inline>
-        const input = document.querySelector('#search');
+    <script>
+        const input = document.querySelector<HTMLInputElement>('#search');
         const status = document.querySelector('#search-status');
-        const rows = document.querySelectorAll('.post-row');
-        input.addEventListener('input', () => {
+        const rows = document.querySelectorAll<HTMLElement>('.post-row');
+        input?.addEventListener('input', () => {
             const query = input.value.trim().toLowerCase();
             let matches = 0;
             for (const row of rows) {
-                row.hidden = !row.dataset.search.includes(query);
+                row.hidden = !row.dataset.search?.includes(query);
                 if (!row.hidden) matches += 1;
             }
-            status.textContent = query ? `${matches} ${matches === 1 ? 'post' : 'posts'} found` : '';
+            if (status) status.textContent = query ? `${matches} ${matches === 1 ? 'post' : 'posts'} found` : '';
         });
     </script>
 </Base>

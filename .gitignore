@@ -2,4 +2,5 @@
 /dist
 /.astro
 /.wrangler
+/test-results
 .DS_Store

@@ -1,5 +1,5 @@
 ---
-import { siteDescription } from '../posts';
+import { siteDescription, siteTitle } from '../posts';
 
 import.meta.glob('../styles/*.css', { eager: true });
 
@@ -17,8 +17,8 @@ const { title = '', description = siteDescription } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#0b0f14">
     <meta name="description" content={description}>
-    <title>~/n8m.us{title}</title>
-    <link rel="alternate" type="application/rss+xml" title="~/n8m.us RSS" href="/feed.xml">
+    <title>{siteTitle}{title}</title>
+    <link rel="alternate" type="application/rss+xml" title={`${siteTitle} RSS`} href="/feed.xml">
 </head>
 <body>
     <header class="site-header">

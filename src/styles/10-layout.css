@@ -5,7 +5,6 @@
 
 .site-header {
   border-bottom: 1px solid var(--line);
-  background: rgba(11, 15, 20, .92);
 }
 
 .site-header nav {
@@ -46,4 +45,11 @@
 
 main {
   min-height: calc(100vh - 12rem);
+}
+
+.site-footer {
+  padding: 2rem 0;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: .72rem;
 }
