@@ -1,5 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /search-index.json
-
-Sitemap: https://n8m.us/sitemap.xml

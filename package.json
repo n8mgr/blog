@@ -1,0 +1,17 @@
+{
+  "name": "blog",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build"
+  },
+  "dependencies": {
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.8",
+    "astro": "^7.5.3"
+  },
+  "devDependencies": {
+    "wrangler": "^4.177.0"
+  }
+}

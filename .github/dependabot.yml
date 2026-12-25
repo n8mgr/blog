@@ -6,7 +6,7 @@ multi-ecosystem-groups:
       interval: "weekly"
 
 updates:
-  - package-ecosystem: "cargo"
+  - package-ecosystem: "npm"
     directory: "/"
     patterns: ["*"]
     multi-ecosystem-group: "weekly-deps"
@@ -14,13 +14,6 @@ updates:
       default-days: 7
 
   - package-ecosystem: "github-actions"
-    directory: "/"
-    patterns: ["*"]
-    multi-ecosystem-group: "weekly-deps"
-    cooldown:
-      default-days: 7
-
-  - package-ecosystem: "docker"
     directory: "/"
     patterns: ["*"]
     multi-ecosystem-group: "weekly-deps"
